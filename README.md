@@ -233,6 +233,13 @@ Good first areas:
 - release packaging and docs
 - Hermes API contract review
 
+## Related independent tools
+
+- [Rate Limit Rescue](https://github.com/workingclassbuddha/rate-limit-rescue) — portable handoffs between AI assistants, without requiring Hermes.
+- [Open Compute Protocol](https://github.com/workingclassbuddha/open-compute-protocol) — a separate local-first compute mesh.
+
+These are independent projects, not required dependencies of Hermes Relay.
+
 ## License
 
 See [LICENSE](./LICENSE).
