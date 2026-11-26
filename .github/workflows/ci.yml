@@ -47,3 +47,10 @@ jobs:
               assert PurePosixPath("manifest.json") in paths, "manifest missing"
               assert all(p.name not in {"local-dev-config.json", ".DS_Store", ".env"} and not p.name.startswith(".env.") for p in paths), "local config in package"
           PY
+      - name: Upload verified Chrome candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-relay-chrome-${{ github.sha }}
+          path: dist/hermes-relay-chrome.zip
+          if-no-files-found: error
+          retention-days: 14
