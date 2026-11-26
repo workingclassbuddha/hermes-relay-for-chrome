@@ -1,5 +1,7 @@
 # Hermes Relay for Chrome
 
+[![Check and package](https://github.com/workingclassbuddha/hermes-relay-for-chrome/actions/workflows/ci.yml/badge.svg)](https://github.com/workingclassbuddha/hermes-relay-for-chrome/actions/workflows/ci.yml)
+
 <p align="center">
   <img src="./assets/readme-hero.svg" alt="Hermes Relay hero banner" width="100%" />
 </p>

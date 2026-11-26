@@ -1,0 +1,49 @@
+name: Check and package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extension/**'
+      - 'scripts/**'
+      - 'test/**'
+      - 'package*.json'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'extension/**'
+      - 'scripts/**'
+      - 'test/**'
+      - 'package*.json'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Validate extension and browser fixtures
+        run: xvfb-run -a npm run check
+      - name: Build release candidate
+        run: npm run package:chrome
+      - name: Inspect package
+        run: |
+          unzip -t dist/hermes-relay-chrome.zip
+          python3 - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          with ZipFile("dist/hermes-relay-chrome.zip") as z:
+              paths = [PurePosixPath(n) for n in z.namelist()]
+              assert PurePosixPath("manifest.json") in paths, "manifest missing"
+              assert all(p.name not in {"local-dev-config.json", ".DS_Store", ".env"} and not p.name.startswith(".env.") for p in paths), "local config in package"
+          PY
