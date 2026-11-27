@@ -2,7 +2,9 @@
 
 All notable changes to Hermes Relay for Chrome are documented here.
 
-## v0.1.0 - Initial Public Launch
+## Unreleased — source version 0.1.0
+
+This source version has no published GitHub release or Chrome Web Store listing. A locally built or CI-uploaded candidate is not a published release.
 
 - Added a Chrome MV3 extension for local Hermes Agent browser context.
 - Added popup quick actions for setup, page workflows, handoff, and insertion.
